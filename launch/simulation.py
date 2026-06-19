@@ -167,10 +167,12 @@ def mppi_group():
     ])
         
 if __name__ == "__main__":
-    with Agent(name="finenav_simulation", port=1896) as agent:
+    with Agent(name="finenav_simulation") as agent:
         agent.add_config("simulation_config/mppi.yaml")
         agent.add_config("simulation_config/simple_map.yaml")
-        # agent.enable_performance_monitor()
+        
+        agent.enable_debugging(full_backtrace=True)
+        agent.enable_perf()
         
         with DefaultSource("finenav"):
             agent.launch(
